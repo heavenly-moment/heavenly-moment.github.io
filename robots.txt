@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://heavenly-moment.github.io/sitemap.xml
