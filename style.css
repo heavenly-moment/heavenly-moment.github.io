@@ -259,3 +259,7 @@ main>.perdue{min-height:88svh}.perdue h1{max-width:7ch;font-size:min(11vw,calc(v
 
 /* Repère de clavier visible sur fond clair comme sur fond sombre */
 :focus-visible{outline:2px solid #fff!important;outline-offset:2px;box-shadow:0 0 0 6px #1b566f!important}
+/* Le sport offert : bandeau clair entre le choix des soins et le Refuge */
+.sport{background:var(--ciel);color:var(--eau);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px clamp(32px,6vw,100px);align-items:end}
+.sport h2{font-size:clamp(46px,7vw,120px);line-height:.98;max-width:8ch}.sport p{font-size:clamp(20px,1.6vw,25px);line-height:1.5;max-width:36ch;margin-bottom:28px}
+@media(max-width:700px){.sport{grid-template-columns:minmax(0,1fr)}}
