@@ -37,7 +37,7 @@ $$('.ruban').forEach(o=>{
   const l=[...o.children]; for(let k=0;k<2;k++)l.forEach(c=>{ const d=c.cloneNode(true); d.setAttribute('aria-hidden','true'); o.append(d) });
   const tour=()=>o.children[n].offsetLeft-o.children[0].offsetLeft; milieu=s=>{const T=tour();return T?((s%T)+T)%T+T:s}; x=tour(); o.scrollLeft=x;
   new IntersectionObserver(e=>{vu=e[0].isIntersecting}).observe(o);
-  const pas=t=>{ const dt=Math.min(50,t-av); av=t; if(vu&&bouge()){ x=milieu(x+o.dataset.sens*dt*.038); o.scrollLeft=x } else x=o.scrollLeft; requestAnimationFrame(pas) }; requestAnimationFrame(pas);
+  const pas=t=>{ const dt=Math.min(50,t-av); av=t; if(vu&&bouge()){ x=milieu(x+o.dataset.sens*dt*.038); o.scrollLeft=x } else if(vu)x=o.scrollLeft; requestAnimationFrame(pas) }; requestAnimationFrame(pas);
   o.addEventListener('touchstart',()=>{tenu=doigt=true;clearTimeout(h)},{passive:true}); ['touchend','touchcancel'].forEach(e=>o.addEventListener(e,()=>{ doigt=false; clearTimeout(h); h=setTimeout(()=>tenu=false,2500) },{passive:true}));
   o.addEventListener('scroll',()=>{ clearTimeout(r); r=setTimeout(()=>{ if(doigt||x0!==null)return; const s=milieu(o.scrollLeft); if(Math.abs(s-o.scrollLeft)>2)o.scrollLeft=x=s },160) },{passive:true});
   o.addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse'&&!e.button){x0=e.clientX;s0=o.scrollLeft;tenu=true;o.classList.add('tire')} });
