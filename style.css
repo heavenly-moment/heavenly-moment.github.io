@@ -263,3 +263,12 @@ main>.perdue{min-height:88svh}.perdue h1{max-width:7ch;font-size:min(11vw,calc(v
 .sport{background:var(--ciel);color:var(--eau);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px clamp(32px,6vw,100px);align-items:end}
 .sport h2{font-size:clamp(46px,7vw,120px);line-height:.98;max-width:8ch}.sport p{font-size:clamp(20px,1.6vw,25px);line-height:1.5;max-width:36ch;margin-bottom:28px}
 @media(max-width:700px){.sport{grid-template-columns:minmax(0,1fr)}}
+/* Accouchement : texte seul, sur eau profonde ; les photos de la maternité sont juste au-dessus */
+.naissance{background:var(--eau);color:#fff;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(36px,5vw,76px) clamp(32px,6vw,100px)}
+.naissance h2{font-size:clamp(35px,4.7vw,78px);max-width:14ch}.naissance p{font-size:20px;max-width:46ch}
+.naissance .zen{font:400 clamp(27px,2.4vw,38px)/1.25 var(--titre);color:var(--ciel);margin-bottom:20px}.intime{align-self:end}
+.naissance ul{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,64px)}.naissance li{border-top:1px solid #ffffff4d;padding-top:22px}.naissance li p{margin-top:10px}
+.cas{grid-column:1/-1;background:var(--vapeur);color:var(--encre);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px clamp(28px,5vw,84px);padding:clamp(32px,5vw,76px)}.cas h3{font-size:clamp(30px,3.2vw,52px);max-width:12ch}.cas p+p{margin-top:16px}
+.aussi{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px 40px}.naissance .btn{background:#fff;color:var(--eau)}.naissance .btn:hover{background:var(--ciel)}
+.naissance .soutien{grid-column:1/-1;max-width:72ch;font-size:18px;border-top:1px solid #ffffff4d;padding-top:22px}
+@media(max-width:700px){.naissance,.naissance ul,.cas{grid-template-columns:minmax(0,1fr)}.naissance .btn{padding:0 24px;max-width:100%}}
