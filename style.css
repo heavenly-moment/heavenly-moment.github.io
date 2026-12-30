@@ -325,3 +325,5 @@ body>footer nav.tous{grid-column:1/-1;grid-row:auto;justify-content:flex-start}
 @media(min-width:981px){[dir=rtl] .ouverture{direction:ltr}[dir=rtl] .ouverture:not(.perdue) .nom,[dir=rtl] .ouverture .mots{text-align:left}[dir=rtl] .ouverture .mots,[dir=rtl] .ouverture p{direction:rtl}[dir=rtl] .ouverture .suite p{text-align:left}[dir=rtl] .ouverture .chiffre{direction:rtl;text-align:right}[dir=rtl] .tour :is(p,cite){text-align:right}}
 @media(min-width:360px) and (max-width:400px){.tete .marque{letter-spacing:.06em}}
 @media(min-width:981px) and (max-width:1080px){.tete{gap:14px}.tete nav{gap:15px}.tete nav a{font-size:16px}.tete .marque{letter-spacing:.12em}.tete .btn{padding:0 18px}}
+/* Dès le chargement, une seule parole visible dans l'ouverture */
+.tour:not(.va) .mot+.mot{opacity:0;visibility:hidden}
