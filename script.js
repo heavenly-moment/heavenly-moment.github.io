@@ -5,7 +5,7 @@ const tete=$('.tete'), pose=()=>tete.classList.toggle('pose',scrollY>40); addEve
 // Offre datée : retirée après son dernier jour
 $$('[data-fin]').forEach(o=>{ if(new Date()>new Date(o.dataset.fin+'T23:59:59'))o.remove() });
 // Jours restants avant la fin du pack
-$$('[data-reste]').forEach(o=>{ const j=Math.ceil((new Date(o.dataset.reste+'T23:59:59')-new Date())/864e5); if(j>0){o.textContent=j>1?`Encore ${j} jours pour en profiter.`:'Dernier jour pour en profiter.';o.hidden=false} });
+$$('[data-reste]').forEach(o=>{ const j=Math.ceil((new Date(o.dataset.reste+'T23:59:59')-new Date())/864e5); if(j>0){o.textContent=j>1?` (encore ${j} jours)`:' (dernier jour)';o.hidden=false} });
 // Paroles qui se relaient dans l'ouverture
 $$('[data-tour]').forEach(o=>{ const l=$$('.mot',o); let i=0; if(!l.length)return; o.classList.add('va'); l[0].classList.add('la'); if(calme||l.length<2)return; setInterval(()=>{ if(o.matches(':hover'))return; l[i].classList.remove('la'); i=(i+1)%l.length; l[i].classList.add('la') },6000) });
 // Avis sous les adresses : un à la fois, très lentement ; le doigt ou la souris reprend la main
