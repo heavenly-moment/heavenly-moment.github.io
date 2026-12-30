@@ -272,10 +272,13 @@ main>.perdue{min-height:88svh}.perdue h1{max-width:7ch;font-size:min(11vw,calc(v
 .cas{grid-column:1/-1;border-top:1px solid #0a243133;padding-top:32px;margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px clamp(32px,6vw,100px)}.cas h3{font-size:clamp(30px,3.2vw,52px);max-width:14ch}.cas p+p{margin-top:14px}
 @media(max-width:900px){.naissance,.cas{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.naissance figure{grid-column:1;grid-row:auto}.duo img{aspect-ratio:.72}}
 /* Accueil et équipe, sous les adresses */
-.gens{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:clamp(12px,1.6vw,26px);margin-top:clamp(36px,4vw,64px)}.gens source,.pourtous source{display:none}.gens img{width:100%;height:clamp(220px,25vw,420px);object-fit:cover}.gens figcaption{margin-top:11px;font-size:17px}
+.gens{--g:min(38vw,560px);display:grid;grid-template-columns:calc(var(--g)*.568) calc(var(--g)*1.5);gap:clamp(12px,1.6vw,26px);margin-top:clamp(36px,4vw,64px)}.gens source,.pourtous source{display:none}.gens img{width:100%;height:var(--g);object-fit:cover}.gens figcaption{margin-top:11px;font-size:17px}
 /* Le bien-être pour tous : l'équipe hors du salon, vidéo en boucle sans son */
 .pourtous{background:var(--eau);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,2.4vw,40px)}.pourtous h2{max-width:9ch}.mots-pt{align-self:center;padding-right:20px}.mots-pt p{font-size:20px;margin-top:22px;max-width:34ch}
 .film video{display:block;width:100%;height:auto;background:var(--fond)}.film figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 20px;font-size:17px}.film button{min-height:48px;text-decoration:underline;text-underline-offset:6px}
 .pourtous figure:not(.film) img{width:100%;height:clamp(280px,31vw,540px);object-fit:cover;object-position:50% 30%}
-@media(max-width:700px){.gens,.pourtous{grid-template-columns:minmax(0,1fr)}.gens img{height:auto;aspect-ratio:1.5;object-position:38% 50%}.pourtous figure:not(.film) img{height:auto;aspect-ratio:1.15}}
+@media(max-width:700px){.pourtous{grid-template-columns:minmax(0,1fr)}.gens{--g:68vw;grid-template-columns:minmax(0,.72fr) minmax(0,1.1fr)}.gens figure:first-child img{object-position:100% 50%}.gens figure+figure img{object-position:60% 50%}.pourtous figure:not(.film) img{height:auto;aspect-ratio:1.15}}
 @media(max-width:700px){.royal .annonce .mot{display:none}}   /* avis du pack caché sur téléphone */
+/* Petits téléphones : les deux chiffres tiennent toujours sur la largeur */
+@media(max-width:430px){.ouverture .chiffre b{font-size:min(clamp(25px,calc(var(--h)*.047),38px),8.6vw)}.ouverture .preuve{column-gap:min(36px,6vw)}}
+@media(max-width:320px){.ouverture .chiffre{font-size:4.6vw}.ouverture .chiffre b{font-size:7.6vw}.ouverture .preuve{column-gap:12px}}
