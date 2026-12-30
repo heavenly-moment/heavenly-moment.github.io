@@ -23,4 +23,4 @@
 - [Visage, mains et pieds](https://heavenly-moment.github.io/soins-beaute.html) : Soin du visage, Manucure, Pédicure, Épilation
 - [Nos adresses](https://heavenly-moment.github.io/adresses.html) : repères et itinéraires
 - [Galerie](https://heavenly-moment.github.io/galerie.html) : photos du hammam, des massages et des soins
-
+- [Avis](https://heavenly-moment.github.io/avis.html) : avis de clients
