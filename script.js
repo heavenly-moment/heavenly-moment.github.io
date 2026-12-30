@@ -25,6 +25,10 @@ $$('.souffle').forEach(o=>{
   addEventListener('pointerup',e=>{ if(x0===null)return; const m=e.clientX-x0; x0=null; o.classList.remove('tire'); glisse(Math.max(0,Math.min(n,Math.round(s0/L())+(Math.abs(m)>50?(m<0?1:-1):0))),700); rend() });
   new IntersectionObserver(e=>{const v=e.at(-1).isIntersecting; if(v&&!vu)attend(3500); vu=v},{threshold:.6}).observe(o);
 });
+// Vidéo muette : se charge et joue seulement quand elle est à l'écran
+$$('.film').forEach(f=>{ const v=$('video',f), b=$('[data-film]',f); let voulu=!calme; const dit=()=>b.textContent=v.paused?'Lire la vidéo':'Mettre en pause';
+  v.addEventListener('play',dit); v.addEventListener('pause',dit); b.addEventListener('click',()=>{ voulu=v.paused; voulu?v.play().catch(()=>{}):v.pause() });
+  new IntersectionObserver(e=>{ if(!e.at(-1).isIntersecting)v.pause(); else if(voulu)v.play().catch(()=>{}) },{threshold:.35}).observe(v) });
 // Avis qui défilent : tout seuls, au doigt ou à la souris
 let arret=calme; const stop=$('[data-pause]');
 $$('.ruban').forEach(o=>{
