@@ -168,7 +168,7 @@ main>.mosaique{padding:84px 0 0;background:var(--eau)}
 .souffle .mot{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 11%}.souffle .mot p{font-size:clamp(25px,2.7vw,42px)!important;line-height:1.3!important;max-width:27ch!important;text-wrap:balance}.souffle .mot cite{margin-top:18px}
 .maison{background:#fff;padding:26px 20px 18px}.maison h4{margin:0;font:400 clamp(25px,2vw,32px)/1.2 var(--titre)}.maison p{margin:6px 0 12px}.maison.roi{background:#322a5c;color:#fff;margin-top:12px}.maison.roi p{color:#d9d2f3}
 
-footer{background:var(--fond);color:#dbe6ea;padding:64px var(--marge);display:grid;grid-template-columns:1fr auto;gap:20px 60px;align-items:center}
+footer{background:var(--fond);color:#dbe6ea;padding:64px var(--marge);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 60px;align-items:center}
 footer nav{display:flex;flex-wrap:wrap;gap:4px 30px}footer .marque{color:#fff}footer p{grid-column:1}footer nav{grid-column:2;grid-row:1/3}footer small{font-size:16px;color:#a9bfc8}
 .appel{display:none}
 
@@ -282,3 +282,5 @@ main>.perdue{min-height:88svh}.perdue h1{max-width:7ch;font-size:min(11vw,calc(v
 /* Petits téléphones : les deux chiffres tiennent toujours sur la largeur */
 @media(max-width:430px){.ouverture .chiffre b{font-size:min(clamp(25px,calc(var(--h)*.047),38px),8.6vw)}.ouverture .preuve{column-gap:min(36px,6vw)}}
 @media(max-width:320px){.ouverture .chiffre{font-size:4.6vw}.ouverture .chiffre b{font-size:7.6vw}.ouverture .preuve{column-gap:12px}}
+/* pied de page : le texte garde toute la largeur tant que le menu ne tient pas à côté */
+@media(min-width:701px) and (max-width:1240px){body>footer{grid-template-columns:minmax(0,1fr);gap:22px}body>footer nav{grid-column:1;grid-row:auto}body>footer p{max-width:62ch}}
