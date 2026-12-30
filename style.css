@@ -289,3 +289,18 @@ h1 .mots{display:block;font-family:var(--texte);letter-spacing:normal;text-wrap:
 .vers-photos{margin-top:14px;font-size:18px}.vers-photos a,.aussi a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}.vers-photos a{display:inline-block;padding:10px 0}.ouverture .aussi{font-size:18px;margin-top:22px;max-width:34ch}
 .galerie h1 .mots,.t.titre h1 .mots{max-width:none}
 @media(max-width:700px){.perdue .aussi{margin-top:26px}}
+/* Pages par soin */
+main>.fiche{background:var(--fond);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(32px,6vw,110px);align-items:center;padding-top:clamp(120px,11vw,180px)}
+.fiche .nom{font-size:clamp(44px,6.2vw,104px);line-height:1}.fiche .mots{max-width:none}.fiche-mots>p{font-size:20px;line-height:1.55;max-width:46ch;margin:26px 0 32px}
+.fiche figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:50vw 50vw 0 0}
+.fil{display:flex;gap:10px;align-items:center;font-size:17px;margin-bottom:22px}.fil a{color:inherit;padding:12px 0;text-underline-offset:.25em}
+.fiche-soins{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(28px,4vw,56px) clamp(32px,6vw,110px);align-items:start}.fiche-soins h2{grid-column:1/-1}
+.fiche-soins figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}.fiche-liste article{padding:26px 0;border-top:1px solid #0a243133}.fiche-liste h3{margin-bottom:10px}.fiche-liste p{font-size:20px;line-height:1.55;max-width:52ch}
+.fiche-fin{background:var(--vapeur)}.fiche-fin>p{font-size:20px;line-height:1.55;max-width:52ch;margin-top:20px}.fiche-fin a{text-underline-offset:.25em}.fiche-fin h3{margin-bottom:12px}
+.autres{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 30px;font-size:20px}.autres a{display:inline-block;padding:11px 0;color:inherit}.fiche-fin h2+.autres{margin-top:22px}
+.trajets{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);margin-top:clamp(40px,5vw,72px)}.trajets p{font-size:20px;line-height:1.5;margin:12px 0 22px;max-width:36ch}
+.decouvrir{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:14px;font-size:18px}.decouvrir a,.vers-photos a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px;padding:11px 0}.vers-photos a+a{margin-left:26px}
+body>footer nav.tous{grid-column:1/-1;grid-row:auto;justify-content:flex-start}
+@media(max-width:700px){main>.fiche,.fiche-soins,.trajets{grid-template-columns:minmax(0,1fr)}.fiche figure img{aspect-ratio:1}.fiche-soins figure img{aspect-ratio:1.1}.vers-photos a{display:block}.vers-photos a+a{margin-left:0}}
+.fiche .btn{background:#fff;color:var(--eau)}.fiche .btn:hover{background:var(--ciel)}
+@media(max-width:700px){body>footer nav.tous{flex-direction:row;gap:0 26px}}

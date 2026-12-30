@@ -16,5 +16,11 @@
 ## Pages
 
 - [Accueil](https://heavenly-moment.github.io/) : soins, adresses, réservation, questions fréquentes
+- [Hammam](https://heavenly-moment.github.io/hammam.html) : Hammam privatif et gommage, Le gommage au gant, Le hammam pour les hommes
+- [Massages](https://heavenly-moment.github.io/massage.html) : Massage, Pierres chaudes, Réflexologie, Madérothérapie, Pose de ventouses, Massage ayurvédique femme enceinte
+- [Grossesse et bébé](https://heavenly-moment.github.io/maternite.html) : Massage ayurvédique femme enceinte, Préparation à l’accouchement, Yoga, Massage bébé, Atelier massage bébé
+- [Le Refuge des Rois](https://heavenly-moment.github.io/refuge-des-rois.html) : Hammam au savon noir, Gommage corporel, Enveloppement corporel
+- [Visage, mains et pieds](https://heavenly-moment.github.io/soins-beaute.html) : Soin du visage, Manucure, Pédicure, Épilation
+- [Nos adresses](https://heavenly-moment.github.io/adresses.html) : repères et itinéraires
 - [Galerie](https://heavenly-moment.github.io/galerie.html) : photos du hammam, des massages et des soins
-- [Avis](https://heavenly-moment.github.io/avis.html) : avis de clients
+
