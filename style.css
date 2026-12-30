@@ -238,7 +238,7 @@ html:has(dialog[open]){overflow:hidden}
   .suite{display:block;margin-top:clamp(12px,calc(var(--h)*.028),26px)}.ouverture .suite p{font-size:clamp(17px,calc(var(--h)*.027),20px);line-height:1.42}
   .suite .btn{margin-top:clamp(12px,calc(var(--h)*.028),26px);min-height:52px}
   .preuve{margin-top:clamp(14px,calc(var(--h)*.03),28px);padding-top:clamp(12px,calc(var(--h)*.024),22px);row-gap:clamp(20px,calc(var(--h)*.036),30px)}
-  .ouverture .chiffre{font-size:16px}.ouverture .chiffre b{font-size:clamp(28px,calc(var(--h)*.047),38px)}
+  .ouverture .chiffre{font-size:16px}.chiffre span{display:none}.ouverture .chiffre b{font-size:clamp(28px,calc(var(--h)*.047),38px)}
   .ouverture .vapeur{bottom:auto;height:max(70svh,420px)}
   .ouverture .vapeur::after{background:linear-gradient(0deg,var(--fond) 0,#06171f00 45%),linear-gradient(90deg,#06171fb3 0,#06171f59 60%,#06171f1a 100%),linear-gradient(180deg,#06171f80 0,#06171f00 24%)}
 }
