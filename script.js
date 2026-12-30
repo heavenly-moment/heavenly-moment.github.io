@@ -1,11 +1,19 @@
 {
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+// Phrases écrites par le script, dans la langue de la page
+const T={
+fr:{jours:j=>j>1?` (encore ${j} jours)`:' (dernier jour)',lire:'Lire la vidéo',pause:'Mettre en pause',va:'Relancer le défilement',stop:'Arrêter le défilement',n:n=>t9.n(n),ote:'Retirer ',msg:(n,l,ou)=>`Bonjour,\n\nPourriez-vous me donner le prix de ${n>1?'ces soins':'ce soin'} ?\n${l}\n\nJe viendrais à ${ou}. Quand pouvez-vous me recevoir ?\n\nMerci d’avance`},
+en:{jours:j=>j>1?` (${j} days left)`:' (last day)',lire:'Play video',pause:'Pause',va:'Resume scrolling',stop:'Stop scrolling',n:n=>n>1?`${n} treatments chosen`:'1 treatment chosen',ote:'Remove ',msg:(n,l,ou)=>`Hello,\n\nCould you give me the price of ${n>1?'these treatments':'this treatment'}?\n${l}\n\nI would come to ${ou}. When could you see me?\n\nThank you`},
+ar:{jours:j=>j>1?` (الأيام المتبقية: ${j})`:' (اليوم الأخير)',lire:'تشغيل الفيديو',pause:'إيقاف مؤقت',va:'تشغيل الحركة',stop:'إيقاف الحركة',n:n=>`الخدمات المختارة: ${n}`,ote:'حذف ',msg:(n,l,ou)=>`مرحبًا،\n\nما هو سعر ${n>1?'هذه الخدمات':'هذه الخدمة'} من فضلكم؟\n${l}\n\nسآتي إلى ${ou}. متى يمكنكم استقبالي؟\n\nشكرًا لكم`}}, L=document.documentElement.lang, t9=T[L]||T.fr;
+// Changer de langue garde la page et l'endroit où l'on était
+$$('.langues a').forEach(a=>a.addEventListener('click',()=>{ const s=$$('main>section').findLastIndex(x=>x.getBoundingClientRect().top<innerHeight/2); try{sessionStorage.setItem('hm-place',s)}catch{} }));
+try{ const s=sessionStorage.getItem('hm-place'); sessionStorage.removeItem('hm-place'); if(s>0)$$('main>section')[s]?.scrollIntoView({behavior:'instant'}) }catch{}
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const tete=$('.tete'), pose=()=>tete.classList.toggle('pose',scrollY>40); addEventListener('scroll',pose,{passive:true}); pose();
 // Offre datée : retirée après son dernier jour
 $$('[data-fin]').forEach(o=>{ if(new Date()>new Date(o.dataset.fin+'T23:59:59'))o.remove() });
 // Jours restants avant la fin du pack
-$$('[data-reste]').forEach(o=>{ const j=Math.ceil((new Date(o.dataset.reste+'T23:59:59')-new Date())/864e5); if(j>0){o.textContent=j>1?` (encore ${j} jours)`:' (dernier jour)';o.hidden=false} });
+$$('[data-reste]').forEach(o=>{ const j=Math.ceil((new Date(o.dataset.reste+'T23:59:59')-new Date())/864e5); if(j>0){o.textContent=t9.jours(j);o.hidden=false} });
 // Paroles qui se relaient dans l'ouverture
 $$('[data-tour]').forEach(o=>{ const l=$$('.mot',o); let i=0; if(!l.length)return; o.classList.add('va'); l[0].classList.add('la'); if(calme||l.length<2)return; setInterval(()=>{ if(o.matches(':hover'))return; l[i].classList.remove('la'); i=(i+1)%l.length; l[i].classList.add('la') },6000) });
 // Avis sous les adresses : un à la fois, très lentement ; le doigt ou la souris reprend la main
@@ -26,7 +34,7 @@ $$('.souffle').forEach(o=>{
   new IntersectionObserver(e=>{const v=e.at(-1).isIntersecting; if(v&&!vu)attend(3500); vu=v},{threshold:.6}).observe(o);
 });
 // Vidéo muette : se charge et joue seulement quand elle est à l'écran
-$$('.film').forEach(f=>{ const v=$('video',f), b=$('[data-film]',f); let voulu=!calme; const dit=()=>b.textContent=v.paused?'Lire la vidéo':'Mettre en pause';
+$$('.film').forEach(f=>{ const v=$('video',f), b=$('[data-film]',f); let voulu=!calme; const dit=()=>b.textContent=v.paused?t9.lire:t9.pause;
   v.addEventListener('play',dit); v.addEventListener('pause',dit); b.addEventListener('click',()=>{ voulu=v.paused; voulu?v.play().catch(()=>{}):v.pause() });
   new IntersectionObserver(e=>{ if(!e.at(-1).isIntersecting)v.pause(); else if(voulu)v.play().catch(()=>{}) },{threshold:.35}).observe(v) });
 // Avis qui défilent : tout seuls, au doigt ou à la souris
@@ -44,20 +52,20 @@ $$('.ruban').forEach(o=>{
   addEventListener('pointermove',e=>{ if(x0===null)return; o.scrollLeft=milieu(s0-(e.clientX-x0)) });
   addEventListener('pointerup',()=>{ if(x0===null)return; x0=null; tenu=false; o.classList.remove('tire') });
 });
-if(stop&&!calme){ stop.hidden=false; stop.addEventListener('click',()=>{ arret=!arret; stop.textContent=arret?'Relancer le défilement':'Arrêter le défilement' }) }
+if(stop&&!calme){ stop.hidden=false; stop.addEventListener('click',()=>{ arret=!arret; stop.textContent=arret?t9.va:t9.stop }) }
 // Composez votre moment : les soins touchés s'écrivent dans la demande, puis WhatsApp s'ouvre avec le message prêt
 const dem=$('.demande');
 if(dem){
-  const cartes=$$('.carte'), liste=$('ul',dem), pleine=$('.pleine',dem), suivi=$('.suivi'), btn=$('.btn',dem), cle=b=>b.dataset.soin+('roi' in b.dataset?'|roi':'');
+  const cartes=$$('.carte'), liste=$('ul',dem), pleine=$('.pleine',dem), suivi=$('.suivi'), btn=$('.btn',dem), cle=b=>b.dataset.cle+('roi' in b.dataset?'|roi':'');
   let choix=[]; const lis=()=>{ try{choix=(JSON.parse(sessionStorage.getItem('hm-soins'))||[]).filter(k=>cartes.some(b=>cle(b)===k))}catch{} };
   const maj=()=>{
     try{sessionStorage.setItem('hm-soins',JSON.stringify(choix))}catch{}
     const n=choix.length, l=choix.map(k=>cartes.find(b=>cle(b)===k)), ou=$('input:checked',dem), tousRois=n&&l.every(b=>'roi' in b.dataset);
-    cartes.forEach(b=>b.setAttribute('aria-pressed',choix.includes(cle(b)))); pleine.hidden=!n; if(n)$('.salles').classList.remove('invite'); $('.vide',dem).hidden=!!n; suivi.toggleAttribute('data-vide',!n); if(n)$('span',suivi).textContent=n>1?`${n} soins choisis`:'1 soin choisi';
+    cartes.forEach(b=>b.setAttribute('aria-pressed',choix.includes(cle(b)))); pleine.hidden=!n; if(n)$('.salles').classList.remove('invite'); $('.vide',dem).hidden=!!n; suivi.toggleAttribute('data-vide',!n); if(n)$('span',suivi).textContent=t9.n(n);
     liste.replaceChildren(...l.map(b=>{ const li=document.createElement('li'), s=document.createElement('span'), x=document.createElement('button'); s.textContent=b.dataset.soin;
       if('roi' in b.dataset){const m=document.createElement('small');m.textContent='Le Refuge des Rois';s.append(m)}
-      x.type='button'; x.setAttribute('aria-label','Retirer '+b.dataset.soin); x.innerHTML='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg>'; x.onclick=()=>{choix=choix.filter(k=>k!==cle(b));maj();(choix.length?$('button',liste):b).focus({preventScroll:true})}; li.append(s,x); return li }));
-    const texte=`Bonjour,\n\nPourriez-vous me donner le prix de ${n>1?'ces soins':'ce soin'} ?\n${l.map(b=>'• '+b.dataset.soin+('roi' in b.dataset?' (Le Refuge des Rois)':'')).join('\n')}\n\nJe viendrais à ${ou.value}. Quand pouvez-vous me recevoir ?\n\nMerci d’avance`;
+      x.type='button'; x.setAttribute('aria-label',t9.ote+b.dataset.soin); x.innerHTML='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg>'; x.onclick=()=>{choix=choix.filter(k=>k!==cle(b));maj();(choix.length?$('button',liste):b).focus({preventScroll:true})}; li.append(s,x); return li }));
+    const texte=t9.msg(n,l.map(b=>'• '+b.dataset.soin+(L==='fr'?'':` (${b.dataset.cle})`)+('roi' in b.dataset?' (Le Refuge des Rois)':'')).join('\n'),ou.value);
     btn.href=`https://wa.me/${tousRois?dem.dataset.roi:ou.dataset.wa}?text=${encodeURIComponent(texte)}` };
   cartes.forEach(b=>b.addEventListener('click',()=>{ const k=cle(b); choix=choix.includes(k)?choix.filter(o=>o!==k):[...choix,k]; maj() }));
   dem.addEventListener('change',maj); addEventListener('pageshow',e=>{ if(e.persisted){lis();maj()} }); lis(); maj();
