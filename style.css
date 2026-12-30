@@ -278,3 +278,4 @@ main>.perdue{min-height:88svh}.perdue h1{max-width:7ch;font-size:min(11vw,calc(v
 .film video{display:block;width:100%;height:auto;background:var(--fond)}.film figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 20px;font-size:17px}.film button{min-height:48px;text-decoration:underline;text-underline-offset:6px}
 .pourtous figure:not(.film) img{width:100%;height:clamp(280px,31vw,540px);object-fit:cover;object-position:50% 30%}
 @media(max-width:700px){.gens,.pourtous{grid-template-columns:minmax(0,1fr)}.gens img{height:auto;aspect-ratio:1.5;object-position:38% 50%}.pourtous figure:not(.film) img{height:auto;aspect-ratio:1.15}}
+@media(max-width:700px){.royal .annonce .mot{display:none}}   /* avis du pack caché sur téléphone */
